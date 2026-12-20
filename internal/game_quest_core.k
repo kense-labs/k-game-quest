@@ -1,4 +1,4 @@
-namespace core;
+namespace game_quest_core;
 
 import std;
 

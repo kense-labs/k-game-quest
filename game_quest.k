@@ -1,7 +1,7 @@
 namespace game_quest;
 
 import std;
-import .internal.core;
+import .internal.game_quest_core;
 
 struct Quest {
     status:   i64 = 1,
@@ -30,7 +30,7 @@ fn update_goal(q: Quest&, delta: i64) -> QuestResult {
     if delta <= 0 || q.target <= 0 {
         return QuestResult { ok: false, rc: 2, .. };
     }
-    q.progress = core::clamp_goal(q.progress, delta, q.target);
+    q.progress = game_quest_core::clamp_goal(q.progress, delta, q.target);
     if q.progress >= q.target {
         q.status = 2;
     }
