@@ -16,14 +16,14 @@ struct QuestResult {
     completed: bool = false,
 }
 
-fn quest_diagnostic(rc: i64) -> const u8[:] {
+inline fn quest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "quest_not_active"; }
     if rc == 2 { return "invalid_progress_delta"; }
     return "unknown_error";
 }
 
-fn update_goal(q: Quest&, delta: i64) -> QuestResult {
+inline fn update_goal(q: Quest&, delta: i64) -> QuestResult {
     if q.status != 1 {
         return QuestResult { ok: false, rc: 1, .. };
     }
